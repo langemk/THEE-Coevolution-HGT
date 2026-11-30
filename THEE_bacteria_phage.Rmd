@@ -657,7 +657,7 @@ The resistant strategy seems to be less competitive than the lysogen strategy: i
 
 In contrast, the lysogen strategy success is more dependent on its own fitness: above a certain threshold, it performs well throughout. Under this fitness threshold, the lysogen outcome proportion abruptly drops to 0 (see Figure 3 and Supplementary Figure 5). Overall, the lysogen strategy performs much better; above its fitness threshold, it can emerge and persist regardless of how low the fitness cost is for the resistant strategy.
 
-This might be due to the differences in phage dependency: the resistant strategy is phage-independent and arises through mutation (at a set mutation rate). The number of offspring is stochastic depending on the mutation rate. The lysogen strategy depends on a probability of integration which is multiplied by the phage population. Up to a certain threshold of induction probability, the lysogen have a positive feedback loop: with every induction (i.e., death of a lysogen), more phages are produced which in turn increase the integration and hence creation of new lysogens. This removes the stochastic aspect and makes the growth of the lysogen population deterministic until a threshold where the induction probability becomes too high.
+This might be due to the differences in phage dependency: the resistant strategy is phage-independent and arises through mutation (at a set mutation rate). The number of offspring is stochastic depending on the mutation rate. The lysogen strategy depends on a probability of integration which is multiplied by the phage population. Up to a certain threshold of induction probability, lysogen emergence has a positive feedback loop: with every induction (i.e., death of a lysogen), more phages are produced which in turn increase the integration and hence creation of new lysogens. This removes the stochastic aspect and makes the emergence of the lysogen population deterministic until a threshold where the induction probability becomes too high.
 
 ### Implications for phage therapy
 Phage therapy fails when the pathogen is rescued by adaptation, so it can be analysed like any other case of evolutionary rescue. Alexander et al. (2014) highlight that the dynamics are very similar to those in conservation biology and that rescue theory should be applied in medicine as well. In our model, rescue depends on how often a strategy arises (mutation or integration), on its fitness cost and on stochastic loss. Three implications follow. These are hypotheses from a simplified model, not predictions.
@@ -666,7 +666,7 @@ Phage therapy fails when the pathogen is rescued by adaptation, so it can be ana
 When the dormant phage is stable (low `induction_prob`), lysogeny was the most common route to rescue (Figure 3). Because integration scales with phage density, adding phages fuels a positive feedback loop (induction, more phages, more integration, more lysogeny). A lysogenic phage may therefore turn the therapeutic agent into a protective element for the bacteria. This is consistent with the general preference for strictly lytic phages in therapy. 
 
 **2. Unstable lysogeny makes phage lethality more reliable.**
-Lysogen success collapses abruptly above an induction threshold (between 0.35 and 0.5; Figure 3). Above it, extinction occurs in more than 23% throughout and often in 100% of cases. Phages whose prophage state is readily induced (i.e., unstable lysogeny), or is lethal to the host (i.e, temperate phages), should therefore be much less likely to maintain bacterial populations instead of exterminating them.
+Lysogen success collapses abruptly above an induction threshold (between 0.35 and 0.5; Figure 3). Under it, survival  occurs in more than 23% throughout and often in 100% of cases. Phages whose prophage state is readily induced (i.e., unstable lysogeny), or is lethal to the host (i.e, temperate phages), should therefore be much less likely to maintain bacterial populations instead of exterminating them.
 
 **3. Resistance remains the robust escape route.**
 Resistance was a less frequent outcome than lysogeny, but it declined only gradually with increasing cost: from 71 to 42% of replicates before dropping to 0 (Figure 5). A moderate cost of resistance is therefore not enough to prevent rescue by resistance. Even without a lysogeny strategy or with high fitness costs, phage therapy can thus be expected to fail in a substantial fraction of cases whenever resistant mutants arise, unless resistance is very costly. 
@@ -677,16 +677,15 @@ Our model is a very simplified depiction of bacteria-phage interactions and is n
 - Only two strategies and these are rigid. There is no coevolution (arms race) between bacteria and phages, not other defense mechanisms and no spatial structure.
 - Temperate phages are usually avoided in therapy (Karamlou 2025). The lysogen strategy is therefore most relevant for unintended temperate phages or engineered phages and the model is better seen as a thought experiment.
 - Each simulation starts with a single phage, which is not realistic. Varying the initial phage number would directly test the effect of the therapy dose and is an obvious outlook.
-- Phage production (`P_prod`) is low. It was kept low because production strongly boosts lysogen formation, but the sensitivity to `P_prod` was not tested.
-- The carrying capacity (`K`) probably shapes the relative advantage of the two strategies, since both depend on density. We did not analyse this systematically. Informal checks with lower `K` did not suggest more lysogen outcomes, but this wasn't tested formally.
-- Outcomes are recorded only at the final generation (`t_max`). "Temporary coexistence" means that one strategy was still declining at `t_max`, so there is no stable coexistence in our model. Wild-type persistence is not possible with the chosen parameters. 
-- 100 replicates per parameter combination and a grid with steps of 0.15 limit precision. Thresholds (e.g. 0.65) are approximate. 
-- The parameters were not identical in all analyses (`growth_rate` and `mut_rate` differ between the heat maps/Supplementary Figure 5 and the `cost_r` analysis in Figure 4), so figures should be compared qualitatively. 
+- Phage production (`P_prod`) is low. It was kept low because production strongly boosts lysogen emergebce, but the sensitivity to `P_prod` was not tested.
+- The carrying capacity (`K`) probably shapes the relative advantage of the two strategies, since both depend on density. We did not analyse this systematically. Informal checks with lower `K` did not suggest more lysogen outcomes.
+- Outcomes are recorded only at the final generation (`t_max`). The generation when only one strategy remains is not recorded.
+- 100 replicates per parameter combination and a grid with steps of 0.15 limit precision. Thresholds are approximate. 
 
 ## 6. Conclusions
-Resistance and lysogeny rescue bacteria in very different ways. Lysogeny is boosted by the phage population, which makes its emergence nearly deterministic instead of stochastic. As long as the dormant phage is stable, lysogeny is therefore the dominant outcome, but it collapses abruptly once induction makes it too costly. Resistance is phage-independent and its success decreases gradually with its cost. As the resistant bacteria emerge stochastically at a fixed probability and are limited by crowding, the resistant outcome never reaches as high proportions as the lysogen.
+Resistance and lysogeny rescue bacteria in very different ways. Lysogeny is boosted by the phage population, which makes its emergence nearly deterministic instead of stochastic. As long as the induction probability is not too high, the dormant phage is stable and lysogeny is  the dominant outcome. It collapses abruptly once induction makes it too costly. Resistance is phage-independent and its success decreases gradually with increasing cost. As the resistant bacteria emerge stochastically at a fixed probability and are limited by crowding, the resistant outcome never reaches as high proportions as the lysogen.
 
-For phage therapy, this points to phages that always kill their host (strictly lytic phages) or whose dormant form is quickly induced and kills the host (readily inducible phages) as the most effective. However, resistance can still rescue the bacterial population unless it is very costly. The value of this model lies in making these mechanisms transparent and in showing which parameters matter. It is however not calibrated to real systems. The conclusions are hypotheses to be tested with more realistic phage dynamics and experiments.
+For phage therapy, this points to phages that always kill their host (strictly lytic phages, low induction probability) or whose dormant form is quickly induced and kills the host (readily inducible phages, high induction probability) as the most effective. However, resistance can still rescue the bacterial population unless it is very costly. The value of this model lies in making these mechanisms transparent and in showing which parameters matter. It is however not calibrated to real systems. The conclusions are hypotheses to be tested with more realistic phage dynamics and experiments.
 
 ## 7. References
 Alexander HK et al. (2014) Evolutionary rescue: linking theory for conservation and medicine. *Evolutionary Applications* 7: 1161-79. DOI: https://doi.org/10.1111/eva.12221
@@ -720,7 +719,7 @@ For visuals (plots and layout), whole code blocks were copied. The outputs were 
 
 ## 9. Supplementary data and figures
 ### 9.1. Exemplary population trajectories with different strategies
-Here we plot population trajectories with 1) both strategies, 2) no strategies, 3) only lysogeny (no resistance) and 4) only resistance (no lysogeny) for illustration purposes.
+Here we plot population trajectories with 1) both strategies, 2) no strategies, 3) only lysogeny (no resistance) and 4) only resistance (no lysogeny) for illustration purposes. The generation time `max_gen` is set at 500 for better resolution.
 
 ```{r all strategies, echo = F, fig.align = "center"}
 # simulation and plotting of complete model
@@ -840,7 +839,7 @@ ggplot(
 
 ```
 
-*Supplementary Figure 1: Population trajectories with resistant and lysogen strategies with set model parameters (see model overview), `induction_prob` = 0.48 and `cost_r`= 0.35. `K` = 500 for better resolution.*
+*Supplementary Figure 1: Population trajectories with resistant and lysogen strategies with set model parameters (see model overview), `induction_prob` = 0.48 and `cost_r`= 0.35. `t_max` = 500 for better resolution.*
 
 ```{r No survival strategy, echo = F, fig.align = "center"}
 # simulation and plotting of model without resistance or lysogens
@@ -1685,7 +1684,7 @@ ggplot(ext, aes(x = cost_r, y = induction_prob, fill = p_ext)) +
   theme(plot.title.position = "plot")
 ```
 
-*Supplementary Figure 8: Heat map of probability of extinction of the total population*
+*Supplementary Figure 8: Heat map of probability of extinction of the total population. 100 simulations of every combination of values for `cost_r` and `induction_prob` ranging from 0.05 to 0.95 (by steps of 0.15) were run. The other model parameters were set as given in the List of variables and parameters (2. Model and Methods). Here, the fractions of simulations out of 100 in which no bacteria remain is shown*
 
 ```{r heat map survival/rescue, echo = F, fig.align = "center"}
 ## heat map for survival/rescue of total population
@@ -1709,5 +1708,5 @@ ggplot(surv, aes(x = cost_r, y = induction_prob, fill = p_surv)) +
   theme(plot.title.position = "plot")
 ```
 
-*Supplementary Figure 9: Heat map of probability of survival of the total population (= 1 - extinction; this counts every outcome except extinction, including wt wins and temporary coexistence)*
+*Supplementary Figure 9: Heat map of probability of survival of the total population (wt, r and l combined). 100 simulations of every combination of values for `cost_r` and `induction_prob` ranging from 0.05 to 0.95 (by steps of 0.15) were run. The other model parameters were set as given in the List of variables and parameters (2. Model and Methods). Here, the fractions of simulations out of 100 in which any bacteria remain is shown*
 
