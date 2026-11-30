@@ -697,7 +697,7 @@ Karamlou S et al. (2025) Bacterial resistance to phage therapy: Mechanisms and s
 
 Orr HA, Unckless RL (2008) Population Extinction and the Genetics of Adaptation. *The American Naturalist* 172(2). DOI:https://doi.org/10.1086/589460
 
-## 8. Declarations
+## 8. Statements
 ### Author contributions
 We worked on most parts together, building on each others work.
 
